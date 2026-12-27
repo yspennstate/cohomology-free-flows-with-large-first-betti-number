@@ -1,0 +1,881 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs,longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\pagestyle{plain}
+\usepackage[nosort]{cleveref}
+\hypersetup{pdftitle={Cohomology-free flows with large first Betti number},pdfauthor={Joshua Paik and Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\crefname{section}{Section}{Sections}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{figure}{Figure}{Figures}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\dV}{d_V}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title{Cohomology-free flows with large first Betti number}
+\author{Joshua Paik\thanks{Independent researcher.} \and Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and
+the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem,
+Israel. Work done while in research partnership with Axia (BRAG Research Partnership).
+\texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 2026}
+\ifdefined\pdflinkmargin \pdflinkmargin=0pt\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+A smooth vector field $X$ on a closed manifold is cohomology free if every smooth function is a constant plus
+$Xu$ with $u$ smooth. Katok conjectured that such a field is smoothly conjugate to a Diophantine linear flow on a
+torus. We prove this on every closed connected orientable $n$-manifold whose first Betti number is at least
+$n-2$. In the new case, first Betti number $n-2$, the flow would fibre over a linear flow with surfaces as fibres,
+and it would embed in an action of $\R^{n-2}$ that permutes the fibres. A lattice element of this action with one
+fixed point is the identity. Lefschetz numbers then leave only torus fibres with unipotent monodromy, and these would
+force a larger first Betti number.
+\end{abstract}
+
+\smallskip
+\noindent\emph{2020 Mathematics Subject Classification.} Primary 37C10.
+Secondary 37C15, 37A20, 57R30.
+
+\section{Introduction}\label{sec:intro}
+
+Let $M$ be a closed connected smooth manifold. \phantomsection\label{n:RZ}We write $\R$, $\Z$, $\Q$ and $\C$ for the
+real, integer, rational and complex numbers, $i$ for the imaginary unit,
+$\pi$ for the ratio of circumference to diameter and $I$ for an identity matrix.
+We use $H^j(\,\cdot\,;\R)$ and $H^j(\,\cdot\,;\Z)$ for
+de Rham and integral cohomology, $x$ for a point of a manifold and $t$ for time. \phantomsection\label{n:M}A smooth vector field $X$ on the manifold $M$ is \phantomsection\label{n:CF}\emph{cohomology free} if every smooth function is the sum of a constant and $Xu$ for some smooth $u$. In symbols,
+\begin{equation*}\label{eq:CF}
+C^\infty(M)=\R+X\,C^\infty(M),\tag{CF}
+\end{equation*}
+where $Xu$ is the derivative along $X$ and \phantomsection\label{n:Cinf}$C^\infty(M)$ is the space of smooth real functions. \phantomsection\label{n:T}A linear flow on the torus $\T^n=\R^n/\Z^n$ with velocity $\alpha$
+has this property exactly when $\alpha$ is \phantomsection\label{n:dio}\emph{Diophantine}, meaning that $|k\cdot\alpha|\ge c|k|^{-\tau}$ for some
+$c,\tau>0$ and all nonzero $k\in\Z^n$. Katok conjectured that there are no other examples up to smooth conjugacy
+\cite{Hu,KR}. A vector field is cohomology free if and only if it is \phantomsection\label{n:gh}globally hypoelliptic
+\cite[Theorem~3.10]{FoA}. This means that a distribution with smooth derivative
+along the field must itself be smooth. This identifies the conjecture with that of Greenfield and Wallach \cite{GW}.
+
+The fibration theorem is due to F.~and J.~Rodriguez Hertz \cite[Theorem~1.1]{RH}. A cohomology-free flow on $M$
+fibres over a Diophantine linear flow on the torus \phantomsection\label{n:betti}of dimension $b_1(M)$, the first Betti number. Hence
+$b_1(M)\le\dim M$, with equality only for tori. For orientable three-manifolds the conjecture was proved by Kocsard \cite{Ko}, Forni
+\cite{Fo} and Matsumoto \cite{Ma}. Flaminio, Forni and F.~Rodriguez Hertz \cite{FFRH} proved the conjecture for homogeneous flows, and
+Sandfeldt \cite[Theorems~A and~B]{Sa} proved it on nilmanifolds and on every manifold with $b_1(M)\ge\dim M-1$. In
+\cite[Theorem~4]{PS} we excluded $b_1(M)=2$ on orientable four-manifolds. For a base of dimension two that
+proof cuts $M$ along a three-dimensional section, constructs on it a vector field commuting with the return map, and so
+obtains two commuting area-preserving diffeomorphisms of a surface fibre \cite[Proposition~21]{PS}. For a larger base the
+section fibres over a torus of dimension $b_1(M)-1$, and one needs that many commuting fields at once. Here we treat codimension
+two in every dimension.
+
+\begin{theorem}\label{thm:main}
+\phantomsection\label{n:n}Let $M$ be a closed connected orientable manifold with $n=\dim M\ge1$, and let $X$ be a cohomology-free vector field
+on $M$. If $b_1(M)\ge n-2$, then $b_1(M)=n$ and $X$ is smoothly conjugate to a Diophantine linear flow on $\T^n$.
+\end{theorem}
+
+In particular $b_1(M)$ is never $n-1$ or $n-2$. The value $n-2$ is new for $n\ge5$. Our argument treats it for all $n\ge3$.
+
+When $b_1(M)=n-1$ the fibres are circles and the flow rotates them, so the geometry is rigid from the start. When
+$b_1(M)=n-2$ the fibres are surfaces, the flow transports their area forms, and the
+monodromy of the fibration is a commuting family of mapping classes. For a base of higher dimension we construct, directly on $M$, vector fields that lift all constant fields of the
+base and commute with $X$. Such lifts are unique once they are required to preserve area
+(\cref{lem:lifts}). Uniqueness alone then shows that they commute with one another, so $X$ is one direction of
+\phantomsection\label{n:Rn2}an action of $\R^{n-2}$.
+
+The end of the proof follows \cite[Proposition~21]{PS} and uses minimality in place of fixed point theorems for
+commuting surface diffeomorphisms. \phantomsection\label{n:Zn2}The lattice $\Z^{n-2}$ acts on one fibre. If some element has a fixed point, then its fixed point set in $M$ is closed and
+invariant under the flow, so the element is the identity (\cref{fig:close}). Every element of infinite order
+therefore has vanishing Lefschetz numbers, and this forces the fibre to be a torus with unipotent monodromy. A
+unipotent monodromy preserves a cohomology class, and such a class produces a submersion from $M$ onto a circle bundle $P$
+with connected fibres. Yet $P$ would have larger first Betti number than $M$. This is impossible.
+
+The commuting lifts are found by solving an equation in the flat bundle of first cohomology groups of the fibres.
+To solve it we show that every monodromy eigenvalue is a root of unity and that no nonzero class is fixed. Our first proof uses the uniform
+subexponential growth of derivatives of cohomology-free flows \cite[Corollary~2]{PS}.
+In \cref{sec:periods} we give another proof using the scalar endpoint estimate and periods of closed forms.
+
+\Cref{fig:map} shows how the steps depend on one another. The theorem has two consequences.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex,
+ box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt,minimum height=.95cm}]
+\node[box] (g) at (0,3.6) {subexponential\\ growth \eqref{eq:growth}};
+\node[box] (r) at (4.4,3.6) {eigenvalues are\\ roots of unity};
+\node[box] (c) at (0,1.8) {circle bundles\\ (\cref{prop:circle})};
+\node[box] (f) at (4.4,1.8) {no fixed class\\ (\cref{lem:fixed})};
+\node[box] (n) at (8.8,2.7) {$\nabla_\alpha$ is invertible\\ (\cref{lem:nabla})};
+\node[box] (l) at (8.8,0) {commuting lifts\\ (\cref{lem:lifts})};
+\node[box] (e) at (4.4,0) {fixed points and\\ Lefschetz numbers};
+\node[box] (t) at (0,0) {\cref{thm:main}};
+\draw[->] (g) -- (r);
+\draw[->] (c) -- (f);
+\draw[->] (r) -- (n);
+\draw[->] (f) -- (n);
+\draw[->] (n) -- (l);
+\draw[->] (l) -- (e);
+\draw[->] (f) -- (e);
+\draw[->] (e) -- (t);
+\draw[->] (c) -- (t);
+\end{tikzpicture}
+\caption{The steps of the proof. The absence of a fixed class is used twice, to construct the lifts and to end the
+argument.}\label{fig:map}
+\end{figure}
+
+\begin{corollary}\label{cor:map}
+Let \phantomsection\label{n:F}$F$ be an orientation-preserving diffeomorphism of a closed connected orientable manifold $S$ of dimension
+$m\ge1$, and suppose that \phantomsection\label{n:diff}every smooth function on $S$ is $c+u\circ F-u$ with $c\in\R$ and $u$ smooth. \phantomsection\label{n:Fstar}If
+\[
+\dim\ker\big(F^*-I\mid H^1(S;\R)\big)\ge m-2,
+\]
+\phantomsection\label{n:translation}then $F$ is smoothly conjugate to a Diophantine translation of $\T^m$.
+\end{corollary}
+
+\begin{corollary}\label{cor:five}
+\phantomsection\label{n:five}A cohomology-free vector field on a closed connected orientable five-manifold $M$ either is smoothly conjugate to a
+Diophantine linear flow on $\T^5$ or satisfies $b_1(M)\in\{0,2\}$.
+\end{corollary}
+
+Orientability matters both for circle fibres and for the area forms on surface fibres. If $M$ is not orientable and the fibres are surfaces, the functions that correct
+the lifts become sections of the orientation line bundle of the fibres, and \eqref{eq:CF} only concerns scalar functions.
+
+\Cref{sec:fib} recalls the fibration over the torus. \Cref{sec:circle} treats principal circle bundles over
+tori, which settles $b_1(M)=n-1$ and is needed again for torus fibres. \Cref{sec:mono} studies the monodromy on the
+cohomology of surface fibres, \cref{sec:lifts} constructs the commuting lifts, and \cref{sec:end} completes the
+proofs.
+
+\section{The fibration over a torus}\label{sec:fib}
+
+Let $X$ be cohomology free on the closed connected manifold $M$ of dimension $n$, with flow \phantomsection\label{n:phi}$\varphi_t$. We use
+the following facts \cite[Lemma~6]{PS}. There is a unique invariant probability \phantomsection\label{n:mu}$\mu$. Write $\mu(f)$ for the integral of $f$ against $\mu$. This measure has a smooth positive density, and the flow is minimal. There are an integer \phantomsection\label{n:r}$r$, for the norm $\|\cdot\|_{C^r}$ of the derivatives up to order
+$r$, and \phantomsection\label{n:func}a constant $C$ such that for every smooth $f$ with
+$\mu(f)=0$ the solution of $Xu=f$ with $\mu(u)=0$ is unique and satisfies
+\begin{equation}\label{eq:loss}
+\|u\|_{C^0}\le C\|f\|_{C^r}.
+\end{equation}
+\phantomsection\label{n:growth}By \cite[Corollary~2]{PS}, for a fixed Riemannian metric,
+\begin{equation}\label{eq:growth}
+\lim_{|t|\to\infty}\frac1{|t|}\log\sup_{x\in M}\|D\varphi_t(x)\|=0 .
+\end{equation}
+
+Put \phantomsection\label{n:b}$b=b_1(M)$. We recall the construction of \cite[Theorem~1.1]{RH}. Let \phantomsection\label{n:eta}$\eta_i$, $1\le i\le b$, be closed one-forms whose classes are a basis of the image of $H^1(M;\Z)$ in $H^1(M;\R)$. \phantomsection\label{n:alpha}By \eqref{eq:CF} we may subtract exact
+forms so that each $\eta_i(X)$ is a constant $\alpha_i$. \phantomsection\label{n:LieX}Then the Lie derivative satisfies $\Lie_X\eta_i=0$. \phantomsection\label{n:zi}Integration of these forms modulo
+$\Z$ gives, in the coordinates $z=(z_1,\dots,z_b)$ of $\T^b$, a smooth map \phantomsection\label{n:p}$p:M\to\T^b$. \phantomsection\label{n:alpha2}The base velocity $\alpha$ satisfies
+\begin{equation}\label{eq:p}
+p\circ\varphi_t=p+t\alpha,\qquad \alpha=(\alpha_1,\dots,\alpha_b).
+\end{equation}
+A linear combination of the $\eta_i$ that vanishes at one point vanishes along a dense orbit, hence everywhere, so
+$p$ is a submersion. \phantomsection\label{n:fund}It induces a surjection $\pi_1(M)\to\Z^b$, and therefore its fibres are connected. The vector
+$\alpha$ has rationally independent entries by minimality.
+
+\begin{lemma}\label{lem:avg}
+\phantomsection\label{n:q}Let $q:M\to N$ be a surjective smooth submersion onto a closed manifold, and let $Y$ be a vector field on $N$ with
+$Dq(X)=Y\circ q$. Then $Y$ is cohomology free.
+\end{lemma}
+
+\begin{proof}
+The conditional probabilities of $\mu$ on the fibres of $q$ have smooth positive densities that depend smoothly on
+the base point. By uniqueness of the disintegration and continuity, $\varphi_t$ carries them to one another. Averaging
+over the fibres therefore maps $C^\infty(M)$ to $C^\infty(N)$ and intertwines $X$ with $Y$. If $f\in C^\infty(N)$ and
+$f\circ q=c+Xu$, then $f=c+Y\bar u$ where \phantomsection\label{n:ubar}$\bar u$ is the average of $u$ over the fibres.
+\end{proof}
+
+By \cref{lem:avg} the field \phantomsection\label{n:pa}$\partial_\alpha=\sum_i\alpha_i\partial_{z_i}$ on $\T^b$ is cohomology free.
+\phantomsection\label{n:tau}Applying \eqref{eq:loss} to the characters $e^{2\pi ik\cdot z}$ gives constants $c,\tau>0$ with
+\begin{equation}\label{eq:dio}
+|k\cdot\alpha|\ge c|k|^{-\tau}\qquad(0\ne k\in\Z^b).
+\end{equation}
+If $b=n$, then $p$ is a covering map with connected fibres, hence a diffeomorphism that conjugates $X$ to the linear
+flow of $\alpha$. This is the case of equality in \cite[Corollary~1.2]{RH}.
+
+\section{Circle bundles}\label{sec:circle}
+
+\begin{proposition}\label{prop:circle}
+Let \phantomsection\label{n:P}$\pi:P\to\T^b$, $b\ge1$, be a principal $\R/\Z$-bundle with connected total space, and let $Y$ be a
+cohomology-free vector field on $P$ that is invariant under the circle action and projects to a constant field
+$\alpha$. Then $b_1(P)=b+1$.
+\end{proposition}
+
+The dynamical content is the case of a homogeneous flow on a two-step nilmanifold, which is covered by
+\cite{FFRH} and \cite[Theorem~A]{Sa}. The following argument is short and uses only \eqref{eq:loss}.
+
+\begin{proof}
+Let \phantomsection\label{n:Z}$Z$ generate the circle action, with period one. Choose a connection form \phantomsection\label{n:kappa}$\kappa$, so that
+$\kappa(Z)=1$, $\Lie_Z\kappa=0$ and $d\kappa=\pi^*\Omega$ with $\Omega$ a closed two-form on $\T^b$ whose periods are
+integers. \phantomsection\label{n:mij}Adding the pullback of a one-form to $\kappa$, we may take
+$\Omega=\sum_{i<j}m_{ij}\,dz_i\wedge dz_j$ with $m_{ij}\in\Z$. \phantomsection\label{n:gauge}The function $\kappa(Y)$ is invariant under the circle
+action, so it descends to $\T^b$. By \cref{lem:avg} it equals $a+\partial_\alpha h$ there, with $a\in\R$ and $h$
+smooth. Replacing $\kappa$ by $\kappa-\pi^*dh$ we obtain $\kappa(Y)=a$ without changing $\Omega$. \phantomsection\label{n:xi}Let
+$\xi=\iota_\alpha\Omega$, a constant covector.
+
+Suppose first that $\xi=0$. Extend $m_{ij}$ to a skew matrix. Then $\sum_i\alpha_im_{ij}=0$ for every $j$, and
+the $\alpha_i$ are rationally independent, because $\partial_\alpha$ is cohomology free by \cref{lem:avg}, so $\Omega=0$. So $\kappa$ is closed. Its integral over a circle fibre is one,
+whereas forms pulled back from $\T^b$ have zero integral there. Hence $b_1(P)\ge b+1$, and equality holds by
+\cite[Corollary~1.2]{RH}.
+
+Suppose now that $\xi\ne0$. \phantomsection\label{n:w}Choose a constant field $w$ with $\xi(w)=1$ and let \phantomsection\label{n:B}$B$ be its horizontal lift, so
+$\kappa(B)=0$. \phantomsection\label{n:bracket}The bracket $[Y,B]$ projects to $[\alpha,w]=0$, and
+\[
+\kappa([Y,B])=Y\kappa(B)-B\kappa(Y)-d\kappa(Y,B)=-\Omega(\alpha,w)=-1 .
+\]
+Thus $[Y,B]=-Z$. The fields $Y$ and $B$ commute with $Z$. \phantomsection\label{n:weight}Let $\mathcal W$ be the space of smooth complex functions
+$f$ on $P$ with $Zf=2\pi if$. To see that this space is nonzero, take a nonzero smooth bump
+function supported inside a trivializing chart of the base, multiply its pullback by the first circle
+character in that chart, and extend the product by zero. \phantomsection\label{n:Us}Write $U_s$ for composition with the time $s$
+map of the flow of $B$. Since $[B,Z]=0$, this operator preserves $\mathcal W$. Differentiating the conjugate
+on $\mathcal W$ gives
+\[
+\frac{d}{ds}\,U_{-s}YU_s=U_{-s}(YB-BY)U_s=-U_{-s}ZU_s=-2\pi i .
+\]
+Integrating from $0$ to $s$, we obtain
+\[
+ U_{-s}YU_s=Y-2\pi is .
+\]
+\phantomsection\label{n:nu}Let $\nu$ be the invariant probability of $Y$. By uniqueness it is invariant under the circle action, so functions in
+$\mathcal W$ have $\nu$-mean zero. Each $f\in\mathcal W$ is $Yu$ for a unique smooth $u$ of mean zero, and
+uniqueness gives $u\in\mathcal W$. \phantomsection\label{n:Yinv}Write $u=Y^{-1}f$. \phantomsection\label{n:shift}Then
+\[
+u_s=U_{-s}Y^{-1}U_sf\quad\text{satisfies}\quad (Y-2\pi is)u_s=f,\qquad
+\|u_s\|_{C^0}\le C\|U_sf\|_{C^r}.
+\]
+\phantomsection\label{n:CR}For fixed $f$ the right side is bounded by a constant $C_R$ for $|s|\le R$.
+
+\phantomsection\label{n:sigma}Let $\sigma$ be the spectral measure of $f$ for the unitary group that the flow of $Y$ induces on $L^2(\nu)$, and let
+$\sigma_s$ be that of $u_s$, normalized so that $Y$ acts as multiplication by $2\pi i\lambda$. \phantomsection\label{n:eps}Then
+$d\sigma(\lambda)=4\pi^2(\lambda-s)^2d\sigma_s(\lambda)$, so
+\[
+\sigma([s-\varepsilon,s+\varepsilon])\le4\pi^2\varepsilon^2C_R^2\qquad(|s|\le R).
+\]
+Covering $[-R,R]$ by at most $1+R/\varepsilon$ such intervals and letting $\varepsilon\to0$ gives $\sigma([-R,R])=0$.
+As $R$ is arbitrary, $\sigma=0$ and $f=0$. This contradicts $\mathcal W\ne0$.
+\end{proof}
+
+\begin{corollary}\label{cor:nminusone}
+If $M$ is orientable, then $b_1(M)\ne n-1$.
+\end{corollary}
+
+\begin{proof}
+For $n=1$ the manifold is a circle and $b=1$. Let $n\ge2$ and suppose $b=n-1$. The fibres of $p$ are circles, and they
+are coherently oriented since $M$ and $\T^b$ are oriented. The conditional measures of $\mu$ on the fibres give a positive
+length form of total length one on each fibre, preserved by $\varphi_t$. \phantomsection\label{n:Zvert}Let $Z$ be the positive vertical field of unit
+length. Its flow has period one and commutes with $\varphi_t$. Thus $p$ is a principal circle bundle and $X$ is invariant.
+\Cref{prop:circle} gives $b_1(M)=n$, a contradiction.
+\end{proof}
+
+\section{Monodromy of surface fibres}\label{sec:mono}
+
+From here to the end of the proof of \cref{thm:main}, $M$ is oriented, $n\ge3$ and $b=n-2\ge1$. Let
+\phantomsection\label{n:V}$V=\ker Dp$. The fibres \phantomsection\label{n:Fz}$\Sigma_z=p^{-1}(z)$ are closed connected oriented surfaces. Write
+$\Sigma=\Sigma_0$.
+
+\subsection{Forms along the fibres}
+\phantomsection\label{n:Lam}A \emph{vertical form} is a smooth section of $\Lambda^jV^*$, and \phantomsection\label{n:dV}$\dV$ is the exterior derivative along the
+fibres. A vector field $H$ on $M$ is called a \phantomsection\label{n:lift}\emph{lift} of a constant field $v$ on $\T^b$ if $Dp(H)=v$. The bracket
+with a lift preserves vertical fields, so the \phantomsection\label{n:Lie}Lie derivative $\Lie_H$ acts on vertical forms. It commutes with $\dV$, and for vertical $W$
+\begin{equation}\label{eq:cartan}
+\Lie_W=\dV\iota_W+\iota_W\dV,\qquad [\Lie_H,\iota_W]=\iota_{[H,W]} .
+\end{equation}
+
+The conditional probabilities of $\mu$ on the fibres define a positive vertical two-form \phantomsection\label{n:omega}$\omega$ of integral
+one on each fibre, and $\Lie_X\omega=0$ as in the proof of \cref{lem:avg}.
+
+Let \phantomsection\label{n:E}$E\to\T^b$ be the vector bundle with fibres the de Rham cohomology groups
+$H^1(\Sigma_z;\R)$ and let $\nabla$ be its flat connection.
+\phantomsection\label{n:class}A vertical one-form $\beta$ with $\dV\beta=0$ has a class $[\beta]\in C^\infty(\T^b;E)$. Three elementary facts are used.
+\begin{enumerate}
+\item Every smooth section of $E$ is the class of such a $\beta$.
+\item \phantomsection\label{n:prim}If $[\beta]=0$, then $\beta=\dV f$ with $f$ smooth. Likewise, a smooth vertical two-form of zero integral
+on every fibre is $\dV\beta$ with $\beta$ smooth.
+\item \phantomsection\label{n:nablav}If $H$ is a lift of $v$, then $[\Lie_H\beta]=\nabla_v[\beta]$.
+\end{enumerate}
+The first two hold in a bundle chart, by fixed closed representatives of a basis and by Hodge theory on $\Sigma$ with a
+fixed metric. They follow in general with a partition of unity on $\T^b$, whose functions are annihilated by $\dV$. For
+the third, in a chart $H=v+W$ with $W$ vertical, and $\Lie_W\beta=\dV(\beta(W))$ is exact.
+
+\subsection{Eigenvalues}
+Put \phantomsection\label{n:E0}$E_0=H^1(\Sigma;\R)$. Over the universal cover $\R^b$ flat transport from $0$ trivializes $E$, \phantomsection\label{n:equiv}so sections of
+$E$ are the maps $s:\R^b\to E_0$ with
+\begin{equation}\label{eq:equiv}
+s(z+k)=\rho(k)s(z)\qquad(k\in\Z^b),
+\end{equation}
+where \phantomsection\label{n:rho}$\rho:\Z^b\to GL(E_0)$ is the monodromy representation. It preserves the lattice of integral classes.
+
+\begin{lemma}\label{lem:roots}
+Every eigenvalue of every $\rho(k)$ is a root of unity.
+\end{lemma}
+
+\begin{proof}
+If $E_0=0$ the assertion is empty. Assume $\dim E_0>0$.
+\phantomsection\label{n:e}Fix a continuous norm on $E$. There is a constant $C$ such that for all $z$, $t$ and all $e\in H^1(\Sigma_z;\R)$
+\begin{equation}\label{eq:transport}
+\|(\varphi_{-t})^*e\|\le C\sup_{x\in M}\|D\varphi_{-t}(x)\|\,\|e\| .
+\end{equation}
+Indeed $e$ has a closed representative of supremum norm at most $C\|e\|$. The norm of a class is controlled by its periods
+over finitely many loops of bounded length, hence by the supremum norm of any closed representative.
+
+The map $(\varphi_{-t})^*:H^1(\Sigma_z)\to H^1(\Sigma_{z+t\alpha})$ is flat transport along the orbit segment from
+$z$ to $z+t\alpha$. \phantomsection\label{n:kt}Start at $z=0$ and choose $k_t\in\Z^b$ with $t\alpha-k_t$ in the unit cube. By
+\eqref{eq:equiv} the vector transported from $e\in E_0$ is represented at $t\alpha-k_t$ by $\rho(-k_t)e$. Flat frames over
+the unit cube are uniformly comparable with the norm on $E$. Inverse transport is estimated in the same way, so
+\phantomsection\label{n:rhobound}\eqref{eq:growth} yields
+\begin{equation}\label{eq:rhobound}
+\log\max\{\|\rho(k_t)\|,\|\rho(k_t)^{-1}\|\}=o(t)\qquad(t\to\infty).
+\end{equation}
+
+The commuting matrices $\rho(k)$ are simultaneously triangular over $\C$. Let \phantomsection\label{n:chi}$\chi_1,\dots,\chi_d$ be the diagonal
+characters, $d=\dim E_0$, and let $L:\R^b\to\R^d$ be the linear map with $L(k)=(\log|\chi_i(k)|)_i$ on $\Z^b$.
+Eigenvalues are bounded by norms, so \eqref{eq:rhobound} gives $L(k_t)=o(t)$. Since $k_t/t\to\alpha$, we get
+$L(\alpha)=0$.
+
+The subgroup $L(\Z^b)$ of $\R^d$ is discrete. Indeed, if $L(k)$ is bounded, then so are the eigenvalues of $\rho(k)$ and
+the coefficients of its characteristic polynomial, which are integers. Only finitely many polynomials occur, hence finitely
+many values of $L(k)$. A discrete subgroup has a basis that is linearly independent over $\R$. In this basis the
+coordinates of $L$ are homomorphisms $\Z^b\to\Z$, that is, integral covectors, and they vanish at $\alpha$. Rational
+independence makes them zero, so $L=0$.
+
+All eigenvalues of $\rho(k)$ therefore have modulus one. They are algebraic integers whose conjugates are again
+eigenvalues of $\rho(k)$. By Kronecker's theorem \cite{Kr} they are roots of unity.
+\end{proof}
+
+\subsection{A proof by periods}\label{sec:periods}
+
+The image of a loop may be long even when its periods are small. We give a second proof of
+\cref{lem:roots} by estimating the periods themselves. We adapt the argument of \cite[Lemma~22]{PS}
+to a moving fibre. The only dynamical estimate we need is the first inequality in
+\cite[Theorem~1, (1)]{PS}, proved from the scalar equation in \cite[\S3]{PS}.
+
+\phantomsection\label{n:endmetric}Let $d_M$ denote Riemannian distance on $M$. Fix $\delta>0$ small enough
+that two points in the same fibre at ambient distance less than $\delta$ are joined in that fibre by a
+unique short minimizing geodesic, depending continuously on the endpoints and the fibre. Such a choice
+is uniform by compactness and the inverse function theorem for the vertical exponential map.
+\phantomsection\label{n:pair}For $T\ge1$ and $x,y\in M$ put
+\[
+ D_T(x,y)=d_M(x,y)+d_M(\varphi_Tx,\varphi_Ty).
+\]
+By the endpoint estimate, $d_M(\varphi_s x,\varphi_s y)\le C(1+T)^a D_T(x,y)$ for $0\le s\le T$,
+with constants $C,a>0$ independent of the points and times.
+\phantomsection\label{n:threshold}In particular,
+\begin{equation}\label{eq:tracking}
+ D_T(x,y)<\eta_T:=\frac{\delta}{C(1+T)^a}
+ \quad\Longrightarrow\quad d_M(\varphi_s x,\varphi_s y)<\delta\quad(0\le s\le T).
+\end{equation}
+
+\phantomsection\label{n:cell}Choose smooth loops representing a basis of real first homology of $\Sigma$ and divide each
+$\gamma:[0,1]\to\Sigma$ into finitely many arcs contained in small strongly convex fibre balls of diameter less than $\delta$. Cover $M\times M$
+in the sum metric by at most $C\eta_T^{-2n}$ sets of diameter less than $\eta_T$. On each arc take the inverse
+images of these sets under $u\mapsto(\gamma(u),\varphi_T\gamma(u))$. Call each nonempty inverse image a cell.
+
+\phantomsection\label{n:bridge}Let $u<v$ belong to one cell. At each $s\in[0,T]$ the two image points can be
+joined by the short fibre geodesic $\ell_s$ by \eqref{eq:tracking}. At time zero, the subarc from $u$ to $v$
+is homotopic to $\ell_0$ with endpoints fixed, by convexity. Apply $\varphi_T$ to this homotopy, then follow
+the paths $\varphi_{T-s}\circ\ell_s$ as $s$ runs from zero to $T$. These paths all have the same endpoints in
+$\Sigma_{T\alpha}$. Thus the image subarc is homotopic to $\ell_T$ relative to its endpoints, even when the
+cell is disconnected.
+
+\phantomsection\label{n:period}Represent a unit class on $\Sigma_{T\alpha}$ by a closed one-form $\theta$ of
+uniformly bounded norm as in the proof of \eqref{eq:transport}. The function
+\[
+ P_T(u)=\int_{(\varphi_T\circ\gamma)|_{[0,u]}}\theta
+\]
+has bounded oscillation on each cell, since a difference of its values there is an integral over a short
+geodesic. Its range is an interval containing $P_T(0)=0$. The closed intervals from the infimum to the supremum on each cell cover the range. Thus
+$|P_T(1)|\le C\eta_T^{-2n}$. The fixed basis of loops bounds the norm of pullback to $\Sigma$ by the same
+quantity. Choose \phantomsection\label{n:perioddeck}$k_T\in\Z^b$ so that $T\alpha-k_T$ lies in the unit cube.
+In the flat frames of \eqref{eq:equiv} this pullback is inverse transport, represented by $\rho(k_T)$.
+This gives a polynomial bound on $\rho(k_T)$, and the cofactor
+formula gives one on its inverse since the determinant is $\pm1$. This proves \eqref{eq:rhobound}. The character
+argument now finishes the proof of \cref{lem:roots}.
+
+
+\subsection{Fixed classes}
+
+\begin{lemma}\label{lem:fixed}
+The representation $\rho$ has no nonzero fixed vector.
+\end{lemma}
+
+\begin{proof}
+Suppose it has one. \phantomsection\label{n:efixed}The equations $\rho(k)e=e$ have integral coefficients, so there is a primitive integral class
+$e\in H^1(\Sigma;\Z)$ fixed by $\rho$. It extends to a flat section of $E$. \phantomsection\label{n:betafix}Let $\beta$ be a closed vertical one-form
+representing it. Then $[\Lie_X\beta]=\nabla_\alpha[\beta]=0$, so $\Lie_X\beta=\dV g$ with $g$ smooth. \phantomsection\label{n:gfix}Write $g=c+Xu$ and put
+$\eta=\beta-\dV u$. Then $\Lie_X\eta=\dV(g-Xu)=0$. The zero set of $\eta$ is closed and invariant. It is not $M$, since
+$\eta$ has nonzero periods, so it is empty by minimality. Thus every fibre carries a nowhere-zero one-form, and
+$\Sigma$ is a torus.
+
+On each $\Sigma_z$ the form $\eta$ is closed, nowhere zero and has integral periods generating $\Z$. \phantomsection\label{n:inteta}The integral $\int\eta$
+along paths is constant modulo one on each leaf of $\ker\eta$, once a starting
+point is chosen. Integration of $\eta$ modulo $\Z$ gives a submersion of $\Sigma_z$ onto a circle with connected fibres, unique up to a rotation of the
+circle (\cref{fig:leaves}). Choosing local sections of $p$ as starting points of the integrals, \phantomsection\label{n:bundleq}we obtain a principal circle bundle
+$\pi:P\to\T^b$ and a submersion $q:M\to P$ with $\pi q=p$. Two choices differ by a rotation that depends smoothly on
+$z$, so $P$ is well defined. The fibres of $q$ are connected.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex]
+\draw[thick] (0,0) rectangle (3,3);
+\foreach \a in {.5,1,1.5,2,2.5} \draw (\a,0) .. controls (\a+.25,1) and (\a-.25,2) .. (\a,3);
+\draw[very thick,black] (1,0) .. controls (1.25,1) and (.75,2) .. (1,3);
+\node at (1.5,-.4) {$\Sigma_z$};
+\draw[->] (3.5,1.5) -- (5,1.5) node[midway,above] {$q$} node[midway,below] {$\int\!\eta$};
+\draw[thick] (6.4,1.5) circle (1);
+\fill[black] (6.9,2.366) circle (2pt);
+\node at (6.4,-.4) {$\pi^{-1}(z)\subset P$};
+\draw[->] (7.9,1.5) -- (9.4,1.5) node[midway,above] {$\pi$};
+\fill (10,1.5) circle (2pt) node[right] {$z\in\T^b$};
+\end{tikzpicture}
+\caption{A fixed class on a torus fibre. Opposite sides of the square are identified. The curves are the leaves of
+$\ker\eta$ in $\Sigma_z$, and $q$ sends each leaf to one point of a circle of length one. As $z$ varies the circles form the
+bundle $P$.}\label{fig:leaves}
+\end{figure}
+
+As $\varphi_t$ preserves $\eta$, the field $X$ descends to a field \phantomsection\label{n:desc}$Y$ on $P$ that is invariant under the circle
+action and projects to $\alpha$. It is cohomology free by \cref{lem:avg}, so \cref{prop:circle} gives
+$b_1(P)=b+1$. Since $q$ has connected fibres it is onto on fundamental groups, and $b_1(M)\ge b_1(P)=b+1$. This
+contradicts $b=b_1(M)$.
+\end{proof}
+
+\begin{lemma}\label{lem:nabla}
+\phantomsection\label{n:nablaa}The operator $\nabla_\alpha$ is a bijection of $C^\infty(\T^b;E)$ onto itself.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{n:complex}It suffices to prove this for the complexification $E\otimes\C$. Decompose $E_0\otimes\C$ into the simultaneous generalized eigenspaces of
+$\rho$. \phantomsection\label{n:basis}On one of them \cref{lem:roots} gives
+$\rho(e_j)=e^{2\pi i\theta_j}\exp N_j$ for the standard basis $e_1,\dots,e_b$ of $\Z^b$, with \phantomsection\label{n:theta}$\theta=(\theta_1,\dots,\theta_b)\in\Q^b$, where $\theta_j$ determines the phase of $\rho(e_j)$, and with commuting nilpotent matrices $N_j$. If $\theta$ were in $\Z^b$, a common nonzero kernel vector of the $N_j$ would be
+fixed by $\rho$. Its real or imaginary part would be a nonzero vector of $E_0$ fixed by $\rho$, against \cref{lem:fixed}. So
+$\theta\notin\Z^b$.
+
+\phantomsection\label{n:uper}By \eqref{eq:equiv} the sections with values in this eigenspace are
+\[
+s(z)=\exp\Big(2\pi i\,\theta\cdot z+\sum_jz_jN_j\Big)u(z)
+\]
+with $u$ periodic. \phantomsection\label{n:N}In these terms $\nabla_\alpha$ acts on the Fourier coefficient of $u$ at $k\in\Z^b$ as the matrix
+\[
+2\pi i\,(k+\theta)\cdot\alpha\,I+N,\qquad N=\sum_j\alpha_jN_j .
+\]
+\phantomsection\label{n:D}Let $D$ be a common denominator of the $\theta_j$. Then $D(k+\theta)$ is a nonzero integral vector and \eqref{eq:dio}
+gives $|(k+\theta)\cdot\alpha|\ge c'(1+|k|)^{-\tau}$ with $c'>0$. As $N$ is nilpotent, the inverse matrices exist and grow at
+most polynomially in $|k|$. Division of Fourier coefficients therefore defines a two-sided inverse on smooth sections.
+\end{proof}
+
+\section{Commuting lifts}\label{sec:lifts}
+
+\begin{lemma}\label{lem:lifts}
+For every $v\in\R^b$ there is exactly one lift \phantomsection\label{n:Yv}$Y_v$ of $v$ with
+\[
+[X,Y_v]=0\qquad\text{and}\qquad\Lie_{Y_v}\omega=0 .
+\]
+These fields commute with one another, depend linearly on $v$, and $Y_\alpha=X$.
+\end{lemma}
+
+\begin{proof}
+\emph{Uniqueness.} \phantomsection\label{n:uni}The difference $W$ of two such lifts is vertical, commutes with $X$ and satisfies $\Lie_W\omega=0$.
+By \eqref{eq:cartan} the form $\iota_W\omega$ is closed along the fibres and $\Lie_X\iota_W\omega=\iota_{[X,W]}\omega=0$.
+Its class is annihilated by $\nabla_\alpha$, hence is zero by \cref{lem:nabla}. So $\iota_W\omega=\dV g$, where
+$g$ is smooth and has zero integral against $\omega$ on each fibre. Now $\dV(Xg)=\Lie_X\dV g=0$, so $Xg$ is constant on
+fibres. Its fibre integrals vanish, because $X$ preserves $\omega$. Hence $Xg=0$, and $g$ is constant by minimality. Thus
+$g=0$ and $W=0$.
+
+\emph{Existence.} \phantomsection\label{n:H0}Let $H_0$ be any lift of $v$. The form $\Lie_{H_0}\omega$ has zero integral on every fibre, since
+$\omega$ has integral one. \phantomsection\label{n:W0}Write $\Lie_{H_0}\omega=-\dV\beta_0$ with a vertical one-form $\beta_0$, and define a vertical field $W_0$ by
+$\iota_{W_0}\omega=\beta_0$. \phantomsection\label{n:corr}Then $H=H_0+W_0$ is a lift of $v$ with $\Lie_H\omega=0$. The field $[X,H]$ is vertical and
+preserves $\omega$, \phantomsection\label{n:gamma}so $\gamma=\iota_{[X,H]}\omega$ is closed along the fibres. By \cref{lem:nabla} there is a closed
+vertical form $\beta_1$ with $\nabla_\alpha[\beta_1]=[\gamma]$. \phantomsection\label{n:frem}Consequently $\gamma-\Lie_X\beta_1=\dV f$ with $f$ smooth.
+Write $f=c+Xu$ by \eqref{eq:CF} \phantomsection\label{n:W12}and define vertical fields by
+\[
+\iota_{W_1}\omega=\beta_1,\qquad\iota_{W_2}\omega=\dV u .
+\]
+Both preserve $\omega$. By \eqref{eq:cartan}
+\[
+\iota_{[X,W_1]}\omega=\Lie_X\beta_1,\qquad\iota_{[X,W_2]}\omega=\Lie_X\dV u=\dV f .
+\]
+Hence $Y_v=H-W_1-W_2$ satisfies $\iota_{[X,Y_v]}\omega=\gamma-\Lie_X\beta_1-\dV f=0$, so $[X,Y_v]=0$.
+
+\emph{The remaining assertions.} Linearity and $Y_\alpha=X$ follow from uniqueness. \phantomsection\label{n:vw}For $v,w\in\R^b$ the bracket
+$[Y_v,Y_w]$ is vertical, preserves $\omega$ and commutes with $X$ by the Jacobi identity. It is therefore the difference
+of two lifts of zero of the required kind, itself and the zero field, so it vanishes.
+\end{proof}
+
+Scalar solvability \eqref{eq:CF} enters through the function $f$, and orientability through the form $\omega$. On a
+non-orientable bundle of surfaces $\omega$ takes values in the orientation line bundle of $V$, and so do $f$ and $u$.
+
+\section{End of the proofs}\label{sec:end}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:main}}{the main theorem}}
+For $n=1$ the manifold is a circle and $b=1$. For $n=2$ a field without zeros forces $M$ to be a torus, and $b=2$. The
+case $b=n$ is treated in \cref{sec:fib}, and $b=n-1$ is excluded by \cref{cor:nminusone}. Suppose $n\ge3$ and
+$b=n-2$.
+
+Let \phantomsection\label{n:Psi}$\Psi_v$ be the time-one map of $Y_v$. By \cref{lem:lifts}, $\Psi\colon v\mapsto\Psi_v$ is a smooth action of $\R^b$ on
+$M$ with
+\[
+p\circ\Psi_v=p+v,\qquad\Psi_{t\alpha}=\varphi_t .
+\]
+For $k\in\Z^b$ let \phantomsection\label{n:gk}$g_k=\Psi_k|_\Sigma$. These are commuting diffeomorphisms of $\Sigma$, and they preserve its
+orientation. \phantomsection\label{n:loop}The path $s\mapsto\Psi_{sk}$, $0\le s\le1$, carries $\Sigma$ through the
+surfaces $\Sigma_{sk}$ around the loop $k$ in $\T^b$. Flat transport forward around this loop is $(g_k^{-1})^*$.
+By \eqref{eq:equiv} it is also $\rho(-k)$. Thus the pullback $g_k^*$ on $E_0$ is $\rho(k)$.
+
+\phantomsection\label{n:points}For $x,y\in\Sigma$ the picture in \cref{fig:close} illustrates
+the two possible behaviours separately.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\draw (0,0) -- (8,0);
+\fill (0,0) circle (1.5pt) node[below=3pt] {$0$};
+\fill (8,0) circle (1.5pt) node[below=3pt] {$k\equiv0$};
+\fill (4,0) circle (1.5pt) node[below=3pt] {$sk$};
+\node[right] at (8.6,0) {$\T^b$};
+\foreach \x/\l in {0/{\Sigma},4/{\Sigma_{sk}},8/{\Sigma}} {
+  \draw[thick] (\x,2.4) ellipse (.62 and 1.35);
+  \node at (\x,4.1) {$\l$};
+}
+\draw[->] (4,.95) -- (4,.15) node[midway,right] {$p$};
+\draw[->,thick] (0,2.95) .. controls (2,3.4) and (5.2,2.2) .. (7.93,2.75);
+\fill (0,2.95) circle (1.5pt) node[left=19pt] {$y$};
+\fill (8,2.76) circle (1.5pt) node[right=19pt] {$g_ky\ne y$};
+\draw[->,thick,dashed] (0,1.75) .. controls (2.4,1.25) and (5.6,2.3) .. (7.93,1.76);
+\fill (0,1.75) circle (1.5pt) node[left=19pt] {$x$};
+\fill (8,1.75) circle (1.5pt) node[right=19pt] {$g_kx=x$};
+\end{tikzpicture}
+\caption{The action of $\R^b$ carries the fibre $\Sigma$ around the loop $k$ in the base and returns it by $g_k$. The set of
+points of $M$ whose path closes up is closed and invariant under the whole action, which contains the minimal flow
+$\varphi_t$. The dashed and the solid path therefore cannot occur together.}\label{fig:close}
+\end{figure}
+
+\emph{An element with a fixed point is the identity.} Suppose that $g_k$ has a fixed point. The set
+$\{y\in M:\Psi_k(y)=y\}$ is then nonempty. It is closed, and it is invariant under every $\Psi_v$ by commutation, in
+particular under $\varphi_t$. By minimality it is $M$. So $\Psi_k$ and $g_k$ are the identity.
+
+\emph{Some element has infinite order.} Let \phantomsection\label{n:K}$K=\{k\in\Z^b:g_k=\mathrm{id}\}$, so that $\Psi_k=\mathrm{id}$ for
+$k\in K$. \phantomsection\label{n:quot}If $K$ had finite index in $\Z^b$, the action $\Psi$ would factor through the torus $\R^b/K$. An orbit of $\Psi$ would
+be a smooth image of this torus, hence a closed subset of $M$ of measure zero, as $b<n$. It would be invariant under
+$\varphi_t$, contrary to minimality. \phantomsection\label{n:infinite}Thus $\Z^b/K$ is infinite and finitely generated. Choose $k$ of infinite order modulo $K$. For $m\ge1$ we have $mk\notin K$ and $g_k^m=g_{mk}$.
+
+\emph{The fibre is a torus.} For this $k$ none of the maps $g_k^m$, $m\ge1$, has a fixed point. \phantomsection\label{n:tr}By the Lefschetz fixed
+point theorem
+\[
+0=2-\tr\big((g_k^*)^m\mid E_0\big)\qquad(m\ge1).
+\]
+Thus the power sums of the eigenvalues of $g_k^*$ on $E_0$ agree with those of the pair $(1,1)$. \phantomsection\label{n:powers}Indeed the generating function of the positive power sums, starting with
+the first as constant term, is the sum of $\lambda/(1-\lambda t)$ over
+the eigenvalues $\lambda$ with multiplicities. Its poles and residues determine
+the full multiset since the map is invertible. Hence $\dim E_0=2$ and $\Sigma$ is a torus.
+
+\emph{The monodromy is unipotent.} \phantomsection\label{n:kany}Let $k\in\Z^b$ be arbitrary. Either $g_k$ is the identity, or it has no fixed point
+and $\tr(g_k^*\mid E_0)=2$ by the Lefschetz theorem. Moreover $\det(g_k^*\mid E_0)=1$, because $g_k$ preserves orientation. In
+both cases the eigenvalues are $1,1$. So the matrices $\rho(k)$ are commuting and unipotent, and they have a common
+nonzero fixed vector. This contradicts \cref{lem:fixed}. The case $b=n-2$ does not occur, and \cref{thm:main} is
+proved.\qed
+
+\subsection{Proof of \texorpdfstring{\cref{cor:map}}{the corollary on diffeomorphisms}}
+Let \phantomsection\label{n:MF}$M_F=S\times[0,1]/\big((x,1)\sim(Fx,0)\big)$, with $s$ the coordinate in $[0,1]$ and $X=\partial_s$. This field is cohomology free
+\cite[Lemma~17]{PS}. The manifold $M_F$ is closed, connected, of dimension $m+1$, and orientable since $F$ preserves
+orientation. The exact sequence of the mapping torus gives
+\[
+b_1(M_F)=1+\dim\ker\big(F^*-I\mid H^1(S;\R)\big)\ge(m+1)-2 .
+\]
+\phantomsection\label{n:h}By \cref{thm:main} there is a diffeomorphism $h:M_F\to\T^{m+1}$ that carries $X$ to a Diophantine constant field $\beta$. \phantomsection\label{n:ell}The
+class of the closed form $ds$ is integral and primitive, so it is the class of $h^*\ell$ for a constant form $\ell$ with
+coprime integral coefficients. \phantomsection\label{n:pull}Write $ds-h^*\ell=du$. Then $Xu=1-\ell(\beta)$ is constant, so $Xu=0$ and $u$ is constant.
+Hence $ds=h^*\ell$ and $\ell(\beta)=1$. \phantomsection\label{n:sub}The connected hypersurface $S=\{s=0\}$ is a leaf of $\ker ds$, so $h$ maps it onto a
+translate of the subtorus tangent to $\ker\ell$, which is isomorphic to $\T^m$. The time-one map of the flow is translation by
+$\beta$. It preserves this translate and restricts there to the conjugate of $F$.
+
+\phantomsection\label{n:aj}It remains to check the Diophantine condition. A nontrivial character of the subtorus is the restriction of the
+character of some $a\in\Z^{m+1}$ that is not a multiple of $\ell$, and we may choose $a$ with $|a|$ at most a constant times the
+norm of the given character. Indeed, primitivity of $\ell$ lets us extend it
+to an integral basis and lift in the span of the other basis vectors. \phantomsection\label{n:nearest}Choose a nearest integer $j$ to $a\cdot\beta$ and consider the adjusted frequency $a-j\ell$. \phantomsection\label{n:dist}Then $a-j\ell\ne0$ and $|a-j\ell|\le C|a|$, so
+\[
+\operatorname{dist}(a\cdot\beta,\Z)=|(a-j\ell)\cdot\beta|\ge c|a|^{-\tau}
+\]
+with constants that do not depend on $a$.\qed
+
+\subsection{Proof of \texorpdfstring{\cref{cor:five}}{the corollary in dimension five}}
+By \cref{thm:main} it remains to exclude $b_1(M)=1$. \phantomsection\label{n:fivecase}In that case $p:M\to\T^1$ has a closed connected oriented four-manifold
+$S$ as fibre. \phantomsection\label{n:fiveF}The flow is, up to a constant change of time, the suspension of its return map $F$ to $S$, which preserves
+orientation. The mapping torus sequence gives $\ker(F^*-I\mid H^1(S;\R))=0$. \phantomsection\label{n:degrees}Since $F$ preserves orientation, $F^*$ acts as the identity on $H^0(S;\R)$ and $H^4(S;\R)$. By Poincar\'e duality its eigenvalues on $H^3(S;\R)$ are the reciprocals of those on $H^1(S;\R)$, so none equals one.
+
+\phantomsection\label{n:fivem}A periodic point of $F$ would give a closed orbit of the minimal flow, so no iterate $F^m$, $m\ge1$, has a fixed point and
+all Lefschetz numbers of these iterates vanish. The traces of $(F^*)^m$ on even and odd cohomology therefore agree for all $m\ge1$. The two multisets of eigenvalues coincide by the power-sum argument above, since $F^*$ is invertible. Yet one occurs in even degree and is absent in odd degree. This contradiction proves the corollary.\qed
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{First Betti number $n-3$.} The first cases left by this argument with $b_1(M)>0$ are $(n,b_1)=(4,1)$ and $(5,2)$. On a
+three-dimensional fibre, contraction with the volume form turns a vertical field that preserves volume into a closed
+two-form. \phantomsection\label{n:openforms}To correct a lift one has to solve $\Lie_X\beta=\gamma$ for vertical one-forms $\beta$ modulo closed ones. We do not know how to deduce this equation, or uniqueness of
+the corrected lifts, from scalar solvability.
+\item \emph{Vanishing first Betti number.} Can a cohomology-free flow exist on a closed manifold with $b_1(M)=0$ and
+$\dim M\ge5$? There is no fibration to start from. On orientable three-manifolds it is excluded in \cite{Ko,Fo}, and for orientable manifolds of dimension four by the Euler
+characteristic.
+\item \emph{Non-orientable manifolds.} Does \cref{thm:main} hold without orientability? \phantomsection\label{n:cover}It would suffice to show that the
+lift of $X$ to the orientation cover $\widehat M$ is cohomology free. \phantomsection\label{n:odd}Even functions on $\widehat M$ come from $M$, but
+\eqref{eq:CF} on the base does not directly give a solution of $Xu=f$
+when $f$ is odd under the deck transformation. The pullback of a scalar solution on $M$ is always even.
+\end{enumerate}
+
+\section*{Code and data availability}
+The proofs use no computational data or numerical calculations. The
+\href{https://github.com/yspennstate/cohomology-free-flows-with-large-first-betti-number}{paper repository}
+is the designated home for the manuscript and the source of its drawings.
+The \href{https://github.com/yspennstate/math-brain-public}{Math Brain methods}
+and the \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}
+describe the research project.
+
+\section*{Acknowledgments}
+The authors thank the contributors to Math Brain~\cite{MathBrainPaper,MathBrainRepo} and to
+the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the
+European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also
+supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of
+Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and
+ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources for the research project were provided in part
+by Google Cloud through its education credits program (credit 530550103). Joshua Paik's contribution was unfunded.
+
+\section*{Declaration of competing interest}
+Yitzchak Shmalo holds equity in Convex Nexus Capital and has a management role at Convex Nexus
+Capital. Convex Nexus Capital is included in the funding declaration above. Joshua Paik has nothing to disclose.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The conjecture is due to Katok \cite{Hu,KR} and to Greenfield and Wallach \cite{GW}. The fibration over the torus is due
+to F.~and J.~Rodriguez Hertz \cite{RH}, and the case of first Betti number $n-1$ to Sandfeldt \cite{Sa}. The construction of
+a commuting field and the fixed point argument with Lefschetz numbers come from our earlier paper \cite[Proposition~21 and
+Lemma~22]{PS}. J.~Paik supplied a research note that contains the theorem for all dimensions, the commuting lifts and the
+treatment of the monodromy. Anthropic Claude
+checked that note, adapted the fixed point argument to the action of $\R^{n-2}$, wrote the spectral proof of
+\cref{prop:circle} and the two corollaries, and drafted the text. OpenAI Codex checked the proofs, adapted the period argument of
+\cite[Lemma~22]{PS} for \cref{sec:periods}, revised the exposition and checked the notation against the manuscript.
+No proof assistant was used. The authors directed the
+work. The authors are responsible for the mathematical content of this paper and for decisions concerning its dissemination.
+
+\clearpage
+\begin{thebibliography}{FFR}
+\raggedright
+\bibitem[FFR]{FFRH} L.~Flaminio, G.~Forni and F.~Rodriguez Hertz, \emph{Invariant distributions for homogeneous
+flows and affine transformations}, J. Mod. Dyn. 10 (2016), 33--79. arXiv:1303.7074.
+\bibitem[Fo1]{Fo} G.~Forni, \emph{On the Greenfield--Wallach and Katok conjectures in dimension three}, in
+Geometric and probabilistic structures in dynamics, Contemp. Math. 469, Amer. Math. Soc., 2008, 197--213.
+\bibitem[Fo2]{FoA} G.~Forni, \emph{On the Greenfield--Wallach and Katok conjectures}, preprint, 2007.
+arXiv:0706.3981.
+\bibitem[GW]{GW} S.~J.~Greenfield and N.~R.~Wallach, \emph{Globally hypoelliptic vector fields}, Topology 12
+(1973), 247--253.
+\bibitem[Hu]{Hu} S.~Hurder, \emph{Problems on rigidity of group actions and cocycles}, Ergodic Theory Dynam.
+Systems 5 (1985), 473--484.
+\bibitem[KR]{KR} A.~Katok, in collaboration with E.~A.~Robinson,~Jr., \emph{Cocycles, cohomology and
+combinatorial constructions in ergodic theory}, in Smooth ergodic theory and its applications, Proc. Sympos.
+Pure Math. 69, Amer. Math. Soc., 2001, 107--173.
+\bibitem[Ko]{Ko} A.~Kocsard, \emph{Cohomologically rigid vector fields: the Katok conjecture in dimension 3},
+Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire 26 (2009), no.~4, 1165--1182.
+\bibitem[Kr]{Kr} L.~Kronecker, \emph{Zwei S\"atze \"uber Gleichungen mit ganzzahligen Coefficienten}, J. Reine
+Angew. Math. 53 (1857), 173--175.
+
+\bibitem[Ma]{Ma} S.~Matsumoto, \emph{The parameter rigid flows on orientable 3-manifolds}, in \emph{Foliations, Geometry, and Topology}, Contemp.\ Math. 498, Amer.\ Math.\ Soc., 2009, 135--139.
+\bibitem[PS]{PS} J.~Paik and Y.~Shmalo, \emph{Endpoint estimates for cohomology-free dynamics and Katok's conjecture
+in dimension four}, version 2, preprint, 2026. \url{https://doi.org/10.5281/zenodo.25343582}
+\bibitem[RH]{RH} F.~Rodriguez Hertz and J.~Rodriguez Hertz, \emph{Cohomology free systems and the first Betti
+number}, Discrete Contin. Dyn. Syst. 15 (2006), no.~1, 193--196. arXiv:math/0609368.
+\bibitem[Sa]{Sa} S.~Sandfeldt, \emph{Classification of abelian actions with globally hypoelliptic orbitwise
+laplacian I: The Greenfield--Wallach conjecture on nilmanifolds}, preprint, 2024. arXiv:2409.15646.
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, software repository, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem[MB]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}. The source is available at \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem[MR]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain}, software repository, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\begingroup
+\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.46}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.235\textwidth}>{\raggedright\arraybackslash}p{.49\textwidth}>{\raggedright\arraybackslash}p{.105\textwidth}>{\raggedright\arraybackslash}p{.105\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\R,\Z,\Q,\C$ & Real numbers, integers, rationals and complex numbers. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:RZ]{p.~\pageref*{n:RZ}}\\
+$i$, $\pi$, $I$ & Imaginary unit, circle constant and identity matrix. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:RZ]{p.~\pageref*{n:RZ}}\\
+$j$ & Degree of a cohomology group or differential form. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:RZ]{p.~\pageref*{n:RZ}}\\
+$H^j(\cdot\,;\R)$ & Real de Rham cohomology in degree $j$. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:RZ]{p.~\pageref*{n:RZ}}\\
+$H^j(\cdot\,;\Z)$ & Integral cohomology in degree $j$. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:RZ]{p.~\pageref*{n:RZ}}\\
+$x$, $t$ & A point on a manifold and the time of a flow. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:RZ]{p.~\pageref*{n:RZ}}\\
+$M$, $X$ & Closed connected smooth manifold and its smooth vector field. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:M]{p.~\pageref*{n:M}}\\
+(CF), $Xu$ & Cohomology freedom. Every smooth function is a constant plus the derivative of a smooth function $u$ along $X$. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:CF]{p.~\pageref*{n:CF}}\\
+$C^\infty(M)$ & Space of smooth real functions on the manifold. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:Cinf]{p.~\pageref*{n:Cinf}}\\
+$\R^n$, $\Z^n$, $\T^n$ & Euclidean space, its integer lattice and their quotient torus. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:T]{p.~\pageref*{n:T}}\\
+$\alpha$ & Velocity of the linear flow in dimension $n$. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:T]{p.~\pageref*{n:T}}\\
+Diophantine, $k$ & The frequency $k$ is integral. Its nonzero scalar products with the velocity have a uniform power lower bound, and only the zero frequency is orthogonal. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:dio]{p.~\pageref*{n:dio}}\\
+$c$, $\tau$ & Positive constant and exponent in this lower bound. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:dio]{p.~\pageref*{n:dio}}\\
+$k\cdot\alpha$, $\lvert k\rvert$ & Scalar product and Euclidean length. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:dio]{p.~\pageref*{n:dio}}\\
+Global hypoellipticity & Smoothness of every distribution whose derivative along the field is smooth. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:gh]{p.~\pageref*{n:gh}}\\
+$b_1(M)$ & First Betti number, the dimension of real cohomology in degree one. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:betti]{p.~\pageref*{n:betti}}\\
+$n$, $\dim M$ & Dimension of the manifold. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:n]{p.~\pageref*{n:n}}\\
+$\R^{n-2}$ & Group acting in the surface case. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:Rn2]{p.~\pageref*{n:Rn2}}\\
+$\Z^{n-2}$ & Integer subgroup acting on one surface. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:Zn2]{p.~\pageref*{n:Zn2}}\\
+$F$, $S$, $m$ & Orientation-preserving diffeomorphism, its manifold and the dimension of that manifold in Corollary~1.2. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:F]{p.~\pageref*{n:F}}\\
+$c$, $u$, $u\circ F$ & Constant, smooth transfer function and composition in the discrete equation. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:diff]{p.~\pageref*{n:diff}}\\
+$F^*$, $\ker$, $H^1$ & Pullback by $F$, kernel of a linear map and cohomology in degree one. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:Fstar]{p.~\pageref*{n:Fstar}}\\
+$\T^m$ & Torus carrying the translation in Corollary~1.2. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:translation]{p.~\pageref*{n:translation}}\\
+$\T^5$ & Torus in the five-dimensional corollary. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:five]{p.~\pageref*{n:five}}\\
+$\varphi_t$ & Flow of $X$ at time $t$. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:phi]{p.~\pageref*{n:phi}}\\
+$\mu$, $\mu(f)$ & Smooth invariant probability and the integral of $f$ against it. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:mu]{p.~\pageref*{n:mu}}\\
+$r$, $\|\cdot\|_{C^r}$ & Order of differentiation and norm through that order. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:r]{p.~\pageref*{n:r}}\\
+$f$, $u$ & A smooth function of mean zero and its normalized primitive along $X$. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:func]{p.~\pageref*{n:func}}\\
+$C$, $\|\cdot\|_{C^0}$ & A bound independent of the input, which may change between estimates, and the supremum norm. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:func]{p.~\pageref*{n:func}}\\
+$D\varphi_t(x)$ & Derivative of the time map at $x$. We take its operator norm in the chosen metric. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:growth]{p.~\pageref*{n:growth}}\\
+$b$ & First Betti number of $M$. This is the dimension of the base. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:b]{p.~\pageref*{n:b}}\\
+$i$ & Index of a closed form or a base coordinate, from $1$ to $b$. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:eta]{p.~\pageref*{n:eta}}\\
+$\eta_i$ & Closed forms whose integral classes form a basis. We adjust them by exact forms. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:eta]{p.~\pageref*{n:eta}}\\
+$\alpha_i$ & Constant value of the adjusted form on $X$. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:alpha]{p.~\pageref*{n:alpha}}\\
+$\Lie_X$ & Lie derivative along $X$. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:LieX]{p.~\pageref*{n:LieX}}\\
+$z$, $z_1,\ldots,z_b$ & Coordinates modulo one on the base torus. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:zi]{p.~\pageref*{n:zi}}\\
+$p$, $\T^b$ & Projection to the torus of dimension $b$. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:p]{p.~\pageref*{n:p}}\\
+$\alpha$ & Velocity on the base, with components $\alpha_i$. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:alpha2]{p.~\pageref*{n:alpha2}}\\
+$\pi_1(M)$, $\Z^b$ & Fundamental group and its quotient given by the fundamental group of the base. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:fund]{p.~\pageref*{n:fund}}\\
+$q$, $N$, $Y$ & Submersion, target and projected vector field in the averaging lemma. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:q]{p.~\pageref*{n:q}}\\
+$Dq$ & Differential of the submersion. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:q]{p.~\pageref*{n:q}}\\
+$\bar u$ & Average of $u$ over a fibre of $q$. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:ubar]{p.~\pageref*{n:ubar}}\\
+$\partial_\alpha$, $\partial_{z_i}$ & Derivative in the base direction $\alpha$ and derivative in a coordinate direction. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:pa]{p.~\pageref*{n:pa}}\\
+$k$, $e^{2\pi ik\cdot z}$ & Frequency on the base torus and its character. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:tau]{p.~\pageref*{n:tau}}\\
+$c$, $\tau$ & Constants in the Diophantine estimate on the base. & \hyperref[sec:fib]{\S\ref*{sec:fib}} & \hyperref[n:tau]{p.~\pageref*{n:tau}}\\
+$\pi$, $P$, $\R/\Z$ & Bundle projection, total space and circle group. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:P]{p.~\pageref*{n:P}}\\
+$Y$ & Field on the total space invariant by the circle action. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:P]{p.~\pageref*{n:P}}\\
+$Z$ & Field generating the circle action with period one. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:Z]{p.~\pageref*{n:Z}}\\
+$\kappa$, $\Omega$ & Connection form and curvature form on the base. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:kappa]{p.~\pageref*{n:kappa}}\\
+$d$, $\pi^*$ & Exterior derivative and pullback by the projection. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:kappa]{p.~\pageref*{n:kappa}}\\
+$j$ & Second coordinate index in a pair of base directions. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:mij]{p.~\pageref*{n:mij}}\\
+$m_{ij}$, $dz_i\wedge dz_j$ & Integer coefficients of the constant curvature and products of coordinate one-forms. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:mij]{p.~\pageref*{n:mij}}\\
+$a$, $h$ & Constant and smooth function used to adjust the connection. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:gauge]{p.~\pageref*{n:gauge}}\\
+$\xi$, $\iota_\alpha$ & Covector obtained by inserting $\alpha$ in the curvature and the insertion operator. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:xi]{p.~\pageref*{n:xi}}\\
+$w$ & Constant base field on which $\xi$ takes the value one. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:w]{p.~\pageref*{n:w}}\\
+$B$ & Horizontal lift of $w$. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:B]{p.~\pageref*{n:B}}\\
+$[Y,B]$ & Lie bracket of the two vector fields. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:bracket]{p.~\pageref*{n:bracket}}\\
+$\mathcal W$, $f$ & First circle mode and a smooth complex function in that mode. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:weight]{p.~\pageref*{n:weight}}\\
+$s$, $U_s$, $U_{-s}$ & Flow time of $B$, composition with its time map and the inverse operator. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:Us]{p.~\pageref*{n:Us}}\\
+$\nu$ & Invariant probability for $Y$. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:nu]{p.~\pageref*{n:nu}}\\
+$u$, $Y^{-1}$ & Primitive of mean zero and the inverse of $Y$ on the first circle mode. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:Yinv]{p.~\pageref*{n:Yinv}}\\
+$u_s$ & Primitive obtained by conjugating the inverse by $U_s$. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:shift]{p.~\pageref*{n:shift}}\\
+$R$, $C_R$ & Bound on the time parameter and corresponding uniform norm bound for fixed input. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:CR]{p.~\pageref*{n:CR}}\\
+$\sigma$, $\sigma_s$, $L^2(\nu)$ & Spectral measures of $f$ and $u_s$ on the space of square-integrable functions. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:sigma]{p.~\pageref*{n:sigma}}\\
+$\lambda$ & Spectral variable for the normalization with generator $2\pi i\lambda$. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:sigma]{p.~\pageref*{n:sigma}}\\
+$\varepsilon$, $\pi^2$ & Radius of a covering interval and square of the circle constant. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:eps]{p.~\pageref*{n:eps}}\\
+$Z$ & Vertical field of unit speed supplied by conditional length on a circle fibre. & \hyperref[sec:circle]{\S\ref*{sec:circle}} & \hyperref[n:Zvert]{p.~\pageref*{n:Zvert}}\\
+$V$, $Dp$, $\ker Dp$ & Vertical tangent bundle. It is the kernel of the differential of $p$. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:V]{p.~\pageref*{n:V}}\\
+$\Sigma_z$, $p^{-1}(z)$ & The surface over the base point $z$. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:Fz]{p.~\pageref*{n:Fz}}\\
+$\Sigma$, $\Sigma_0$ & The surface over zero. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:Fz]{p.~\pageref*{n:Fz}}\\
+$\Lambda^j V^*$ & Bundle of alternating forms of degree $j$ on the vertical tangent spaces. Its smooth sections are vertical forms. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:Lam]{p.~\pageref*{n:Lam}}\\
+$\dV$ & Exterior derivative along the fibres. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:dV]{p.~\pageref*{n:dV}}\\
+$H$, $v$ & Lift and the constant base field to which it projects. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:lift]{p.~\pageref*{n:lift}}\\
+$\Lie_H$, $W$ & Lie derivative on vertical forms along a lift, and a vertical vector field. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:Lie]{p.~\pageref*{n:Lie}}\\
+$\Lie_W$, $\iota_W$ & Lie derivative along a vertical field and insertion of that field. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:Lie]{p.~\pageref*{n:Lie}}\\
+$[H,W]$, $[\Lie_H,\iota_W]$ & Bracket of fields and commutator of operators. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:Lie]{p.~\pageref*{n:Lie}}\\
+$\omega$ & Positive area form on the fibres, of integral one. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:omega]{p.~\pageref*{n:omega}}\\
+$E$, $\nabla$ & Bundle of first real cohomology groups of the surfaces and its flat connection. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:E]{p.~\pageref*{n:E}}\\
+$\beta$, $[\beta]$ & Closed vertical one-form and its fibrewise cohomology class. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:class]{p.~\pageref*{n:class}}\\
+$C^\infty(\T^b;E)$ & Space of smooth sections of the cohomology bundle. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:class]{p.~\pageref*{n:class}}\\
+$f$ & Smooth primitive along the fibres when the class is zero. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:prim]{p.~\pageref*{n:prim}}\\
+$\nabla_v$ & Covariant derivative in a constant base direction. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:nablav]{p.~\pageref*{n:nablav}}\\
+$E_0$, $\R^b$ & Cohomology group over zero and the universal cover of the base. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:E0]{p.~\pageref*{n:E0}}\\
+$s$, $k\in\Z^b$ & Map representing a section in flat coordinates and a deck translation. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:equiv]{p.~\pageref*{n:equiv}}\\
+$\rho$, $GL(E_0)$ & Matrices acting on the coordinates of a section under deck translations, and the group of invertible linear maps. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:rho]{p.~\pageref*{n:rho}}\\
+$e$, $\|e\|$ & Class on a fibre and its norm in a continuous family. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:e]{p.~\pageref*{n:e}}\\
+$(\varphi_{-t})^*$ & Pullback by the time map for negative time. This transports classes forward. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:e]{p.~\pageref*{n:e}}\\
+$k_t$ & Lattice vector leaving the remainder of $t\alpha$ in the unit cube. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:kt]{p.~\pageref*{n:kt}}\\
+$\rho(k_t)^{-1}$ & Inverse matrix for the lattice translation. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:rhobound]{p.~\pageref*{n:rhobound}}\\
+$\log$, $\max$, $o(t)$ & Natural logarithm, maximum and a quantity whose ratio to time tends to zero. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:rhobound]{p.~\pageref*{n:rhobound}}\\
+$\chi_i$, $d$ & Diagonal characters in a common triangular basis and the dimension of $E_0$. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:chi]{p.~\pageref*{n:chi}}\\
+$L$, $\R^d$ & Linear map recording logarithms of the moduli of these characters and its target. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:chi]{p.~\pageref*{n:chi}}\\
+$d_M$, $\delta$ & Ambient distance and a common threshold for short geodesics in the fibres. & \hyperref[sec:periods]{\S\ref*{sec:periods}} & \hyperref[n:endmetric]{p.~\pageref*{n:endmetric}}\\
+$T$, $s$, $x,y$ & Duration, intermediate time and initial points of two orbit segments. & \hyperref[sec:periods]{\S\ref*{sec:periods}} & \hyperref[n:pair]{p.~\pageref*{n:pair}}\\
+$\varphi_T$, $\varphi_s$ & Flow maps at the final time and at an intermediate time. & \hyperref[sec:periods]{\S\ref*{sec:periods}} & \hyperref[n:pair]{p.~\pageref*{n:pair}}\\
+$D_T(x,y)$ & Sum of the distances at the initial and final times. & \hyperref[sec:periods]{\S\ref*{sec:periods}} & \hyperref[n:pair]{p.~\pageref*{n:pair}}\\
+$C$, $a$ & Constant and exponent in the endpoint estimate. & \hyperref[sec:periods]{\S\ref*{sec:periods}} & \hyperref[n:pair]{p.~\pageref*{n:pair}}\\
+$\eta_T$ & Endpoint threshold ensuring closeness through time $T$. & \hyperref[sec:periods]{\S\ref*{sec:periods}} & \hyperref[n:threshold]{p.~\pageref*{n:threshold}}\\
+$\gamma$, $u$ & Loop in a homology basis of the initial fibre and its parameter. & \hyperref[sec:periods]{\S\ref*{sec:periods}} & \hyperref[n:cell]{p.~\pageref*{n:cell}}\\
+$\eta_T^{-2n}$ & Order of the covering bound for the space of endpoint pairs. & \hyperref[sec:periods]{\S\ref*{sec:periods}} & \hyperref[n:cell]{p.~\pageref*{n:cell}}\\
+Cell, $M\times M$ & Parameters on an arc with endpoint pairs in one set of the product cover. Distances in the product add. & \hyperref[sec:periods]{\S\ref*{sec:periods}} & \hyperref[n:cell]{p.~\pageref*{n:cell}}\\
+$u,v$, $\ell_s$ & Two parameters in one cell and the short fibre geodesic between their images at time $s$. & \hyperref[sec:periods]{\S\ref*{sec:periods}} & \hyperref[n:bridge]{p.~\pageref*{n:bridge}}\\
+$\Sigma_{T\alpha}$ & Fibre at the final base point, with the base coordinate taken modulo the lattice. & \hyperref[sec:periods]{\S\ref*{sec:periods}} & \hyperref[n:bridge]{p.~\pageref*{n:bridge}}\\
+$\theta$, $P_T(u)$ & Closed representative of a unit class and its integral over the image of the initial part of the loop. & \hyperref[sec:periods]{\S\ref*{sec:periods}} & \hyperref[n:period]{p.~\pageref*{n:period}}\\
+$k_T$, $\rho(k_T)$ & Lattice vector at time $T$ and its monodromy matrix, representing inverse transport in flat frames. & \hyperref[sec:periods]{\S\ref*{sec:periods}} & \hyperref[n:perioddeck]{p.~\pageref*{n:perioddeck}}\\
+$e$ & Hypothetical primitive integral class fixed by all the matrices. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:efixed]{p.~\pageref*{n:efixed}}\\
+$\beta$, $g$ & Representative of the fixed class and a vertical primitive of its Lie derivative along $X$. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:betafix]{p.~\pageref*{n:betafix}}\\
+$c$, $u$, $\eta$ & Constant and transfer function in the equation for $g$, and the resulting invariant one-form. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:gfix]{p.~\pageref*{n:gfix}}\\
+$\pi$, $P$, $q$ & Circle bundle of integrals and the quotient map from $M$ to its total space. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:bundleq]{p.~\pageref*{n:bundleq}}\\
+$\ker\eta$, $\int\eta$ & Tangent lines to the leaves and the integral modulo one labelling a leaf. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:inteta]{p.~\pageref*{n:inteta}}\\
+$Y$, $b_1(P)$ & Induced field on the quotient and the first Betti number of that quotient. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:desc]{p.~\pageref*{n:desc}}\\
+$\nabla_\alpha$ & Covariant derivative along the base flow. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:nablaa]{p.~\pageref*{n:nablaa}}\\
+$E\otimes\C$, $E_0\otimes\C$ & Complexification of the bundle and of its fibre at zero. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:complex]{p.~\pageref*{n:complex}}\\
+$j$ & Index of a standard basis vector of the lattice. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:basis]{p.~\pageref*{n:basis}}\\
+$e_j$, $\exp$ & Standard integral basis vectors and matrix exponential. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:basis]{p.~\pageref*{n:basis}}\\
+$\theta$, $\theta_j$, $\Q^b$ & Rational vector of phases and its components. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:theta]{p.~\pageref*{n:theta}}\\
+$N_j$ & Commuting nilpotent logarithms after the scalar phases are removed. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:theta]{p.~\pageref*{n:theta}}\\
+$u$ & Periodic function representing the section after removing its monodromy. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:uper]{p.~\pageref*{n:uper}}\\
+$k$, $N$, $I$ & Fourier frequency, nilpotent part of the multiplier and identity on the generalized eigenspace. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:N]{p.~\pageref*{n:N}}\\
+$D$, $c'$ & Common denominator of the phases and positive constant for the shifted frequencies. & \hyperref[sec:mono]{\S\ref*{sec:mono}} & \hyperref[n:D]{p.~\pageref*{n:D}}\\
+$Y_v$, $Y_\alpha$ & Unique lift preserving fibre area and commuting with $X$. The lift of the velocity is $X$. & \hyperref[sec:lifts]{\S\ref*{sec:lifts}} & \hyperref[n:Yv]{p.~\pageref*{n:Yv}}\\
+$W$, $g$ & Difference of two such lifts and normalized vertical primitive of its contraction with the area form. & \hyperref[sec:lifts]{\S\ref*{sec:lifts}} & \hyperref[n:uni]{p.~\pageref*{n:uni}}\\
+$H_0$, $\Lie_{H_0}$ & Initial lift and the associated Lie derivative. & \hyperref[sec:lifts]{\S\ref*{sec:lifts}} & \hyperref[n:H0]{p.~\pageref*{n:H0}}\\
+$\beta_0$, $W_0$ & Primitive of the negative area derivative and the corresponding vertical correction. & \hyperref[sec:lifts]{\S\ref*{sec:lifts}} & \hyperref[n:W0]{p.~\pageref*{n:W0}}\\
+$H$, $[X,H]$ & Area-preserving lift and its vertical commutator with the flow field. & \hyperref[sec:lifts]{\S\ref*{sec:lifts}} & \hyperref[n:corr]{p.~\pageref*{n:corr}}\\
+$\gamma$, $\beta_1$ & Contraction of that commutator with the area form and a representative solving the induced equation on classes. & \hyperref[sec:lifts]{\S\ref*{sec:lifts}} & \hyperref[n:gamma]{p.~\pageref*{n:gamma}}\\
+$f$, $c$, $u$ & Primitive of the exact remainder, its mean and its transfer function along $X$. & \hyperref[sec:lifts]{\S\ref*{sec:lifts}} & \hyperref[n:frem]{p.~\pageref*{n:frem}}\\
+$W_1$, $W_2$ & Vertical corrections for the cohomology class and the exact remainder. & \hyperref[sec:lifts]{\S\ref*{sec:lifts}} & \hyperref[n:W12]{p.~\pageref*{n:W12}}\\
+$w$, $[Y_v,Y_w]$ & Second constant direction and the bracket of the two corrected lifts. & \hyperref[sec:lifts]{\S\ref*{sec:lifts}} & \hyperref[n:vw]{p.~\pageref*{n:vw}}\\
+$\Psi$, $\Psi_v$ & Action of the vector group and time-one map for the lift of $v$. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:Psi]{p.~\pageref*{n:Psi}}\\
+$\Psi_{t\alpha}$ & Action along the base velocity, equal to the time map of $X$. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:Psi]{p.~\pageref*{n:Psi}}\\
+$k$, $\Psi_k$, $g_k$ & Integral displacement, corresponding map on $M$ and its restriction to the fibre over zero. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:gk]{p.~\pageref*{n:gk}}\\
+$s$, $\Sigma_{sk}$ & Parameter on the loop and the fibre at that point of the loop. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:loop]{p.~\pageref*{n:loop}}\\
+$g_k^*$, $(g_k^{-1})^*$ & Pullback by the return map and forward transport of classes. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:loop]{p.~\pageref*{n:loop}}\\
+$x$, $y$ & Points illustrating a closed and a nonclosed lift of the loop. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:points]{p.~\pageref*{n:points}}\\
+$K$, $\mathrm{id}$ & Kernel of the action on the reference surface and the identity map. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:K]{p.~\pageref*{n:K}}\\
+$\R^b/K$, $\Z^b/K$ & Quotients of the acting group and of the lattice by the kernel. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:quot]{p.~\pageref*{n:quot}}\\
+$k$, $m$, $g_k^m$ & Element of infinite order modulo the kernel, positive integer and corresponding iterate. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:infinite]{p.~\pageref*{n:infinite}}\\
+$\tr$, $(g_k^*)^m$ & Trace and the iterated pullback on first cohomology. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:tr]{p.~\pageref*{n:tr}}\\
+$\lambda$, $t$ & An eigenvalue of the pullback and the generating function variable. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:powers]{p.~\pageref*{n:powers}}\\
+$k$, $\det$ & Arbitrary lattice element and determinant on first cohomology. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:kany]{p.~\pageref*{n:kany}}\\
+$M_F$, $s$, $\sim$ & Mapping torus, suspension coordinate and identification of its boundary sections. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:MF]{p.~\pageref*{n:MF}}\\
+$X$, $\partial_s$ & Suspension field given by differentiation in the time coordinate. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:MF]{p.~\pageref*{n:MF}}\\
+$h$, $\beta$, $\T^{m+1}$ & Conjugacy, Diophantine velocity and target torus in the suspension argument. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:h]{p.~\pageref*{n:h}}\\
+$ds$, $\ell$ & Suspension one-form and constant integral representative on the torus. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:ell]{p.~\pageref*{n:ell}}\\
+$u$, $h^*\ell$ & Primitive of the difference of forms and pullback under the conjugacy. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:pull]{p.~\pageref*{n:pull}}\\
+$\ker ds$, $\ker\ell$ & Tangent spaces of the section and of its image under the conjugacy. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:sub]{p.~\pageref*{n:sub}}\\
+$a$, $\Z^{m+1}$ & Integer vector representing a character of the subtorus and the ambient lattice. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:aj]{p.~\pageref*{n:aj}}\\
+$j$, $a-j\ell$ & Nearest integer to the scalar product and adjusted frequency. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:nearest]{p.~\pageref*{n:nearest}}\\
+$\operatorname{dist}$, $c$, $\tau$ & Distance to the integers and constants of the Diophantine estimate for the translation. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:dist]{p.~\pageref*{n:dist}}\\
+$S$, $p$, $\T^1$ & Four-manifold fibre, projection and base circle in the five-dimensional argument. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:fivecase]{p.~\pageref*{n:fivecase}}\\
+$F$, $F^*$ & Return map on that fibre and its action by pullback on cohomology. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:fiveF]{p.~\pageref*{n:fiveF}}\\
+$m$, $F^m$, $(F^*)^m$ & Positive iterate number, iterated map and pullback. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:fivem]{p.~\pageref*{n:fivem}}\\
+$H^0$, $H^3$, $H^4$ & Real cohomology of the four-dimensional fibre in the indicated degrees. & \hyperref[sec:end]{\S\ref*{sec:end}} & \hyperref[n:degrees]{p.~\pageref*{n:degrees}}\\
+$\beta$, $\gamma$ & Unknown vertical one-form and prescribed right side modulo closed forms on a three-dimensional fibre. & \hyperref[sec:open]{\S\ref*{sec:open}} & \hyperref[n:openforms]{p.~\pageref*{n:openforms}}\\
+$\widehat M$ & Orientation cover of the manifold. & \hyperref[sec:open]{\S\ref*{sec:open}} & \hyperref[n:cover]{p.~\pageref*{n:cover}}\\
+$f$, $u$ & Odd function on the cover and a proposed primitive along the lifted flow. & \hyperref[sec:open]{\S\ref*{sec:open}} & \hyperref[n:odd]{p.~\pageref*{n:odd}}\\
+\end{longtable}
+\endgroup
+\end{document}
